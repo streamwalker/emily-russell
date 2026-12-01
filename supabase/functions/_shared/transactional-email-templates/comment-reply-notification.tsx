@@ -15,7 +15,7 @@ interface CommentReplyNotificationProps {
 const CommentReplyNotificationEmail = ({
   propertyAddress = 'your property',
   replyText = '',
-  portalUrl = 'https://emily-russell.lovable.app/portal',
+  portalUrl = 'https://alamocitydesigns.com/portal',
 }: CommentReplyNotificationProps) => (
   <Html lang="en" dir="ltr">
     <Head />
@@ -49,7 +49,7 @@ export const template = {
   previewData: {
     propertyAddress: '123 Main St, San Antonio, TX',
     replyText: 'Great question! I will look into that for you.',
-    portalUrl: 'https://emily-russell.lovable.app/portal',
+    portalUrl: 'https://alamocitydesigns.com/portal',
   },
 } satisfies TemplateEntry
 
