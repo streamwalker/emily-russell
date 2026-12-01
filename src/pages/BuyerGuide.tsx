@@ -4,15 +4,17 @@ import { Link } from "react-router-dom";
 import FairHousingNotice from "@/components/FairHousingNotice";
 import CookieConsent from "@/components/CookieConsent";
 import buyerGuides from "@/data/buyerGuides.json";
+import { formatGuideDate } from "@/lib/guideDate";
 
 export type Guide = (typeof buyerGuides)[number];
 
 export default function BuyerGuide({ guide }: { guide: Guide }) {
   const canonical = `https://alamocitydesigns.com/${guide.slug}`;
   const relatedKeys: Record<string, string[]> = {
+    flood: ["drainage", "insurance"], "inspection-report": ["inspections", "permits"],
     historic: ["permits", "title"], permits: ["historic", "inspections"],
     cps: ["water", "solar"], tax: ["inspections", "insurance"],
-    inspections: ["permits", "drainage"], drainage: ["water", "inspections"],
+    inspections: ["inspection-report", "permits"], drainage: ["water", "flood"],
     insurance: ["solar", "tax"], title: ["hoa", "permits"],
     solar: ["insurance", "cps"], water: ["cps", "drainage"], hoa: ["title", "historic"],
   };
@@ -28,7 +30,7 @@ export default function BuyerGuide({ guide }: { guide: Guide }) {
         <meta property="og:url" content={canonical} />
         <meta property="og:type" content="article" />
         <meta property="article:published_time" content={guide.published} />
-        <meta property="article:modified_time" content={guide.published} />
+        <meta property="article:modified_time" content={guide.modified ?? guide.published} />
         <meta name="twitter:title" content={guide.title} />
         <meta name="twitter:description" content={guide.description} />
       </Helmet>
@@ -47,7 +49,10 @@ export default function BuyerGuide({ guide }: { guide: Guide }) {
         </nav>
         <p className="text-[11px] tracking-[2.5px] uppercase text-gold mb-3">Buyer education · San Antonio</p>
         <h1 className="font-display text-[32px] leading-[1.15] sm:text-4xl md:text-[48px] max-w-[24ch] mb-5">{guide.title}</h1>
-        <p className="text-sm text-muted-foreground mb-10">Published <time dateTime={guide.published}>October 25, 2026</time></p>
+        <p className="text-sm text-muted-foreground mb-10">
+          Published <time dateTime={guide.published}>{formatGuideDate(guide.published)}</time>
+          {guide.modified && <> · Updated <time dateTime={guide.modified}>{formatGuideDate(guide.modified)}</time></>}
+        </p>
         <article aria-label={guide.title} className="max-w-[70ch] text-base leading-[1.85] space-y-5">
           {guide.blocks.map((block, index) => (
             <Fragment key={index}>

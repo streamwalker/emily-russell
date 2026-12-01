@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import buyerGuides from "@/data/buyerGuides.json";
+import { formatGuideDate } from "@/lib/guideDate";
 import { supabase } from "@/integrations/supabase/client";
 import CookieConsent from "@/components/CookieConsent";
 import FairHousingNotice from "@/components/FairHousingNotice";
@@ -822,7 +823,7 @@ export default function Index() {
           <div id="published-guides" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[22px] scroll-mt-24">
             {buyerGuides.map((guide) => (
               <Link key={guide.slug} to={`/${guide.slug}`} className="block bg-white border border-gold/20 p-6 hover:border-gold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
-                <p className="font-body text-[10px] tracking-[1.5px] uppercase text-gold mb-3">Buyer education · October 25, 2026</p>
+                <p className="font-body text-[10px] tracking-[1.5px] uppercase text-gold mb-3">Buyer education · {formatGuideDate(guide.published)}</p>
                 <h3 className="font-display text-xl leading-snug text-charcoal mb-3">{guide.title}</h3>
                 <p className="font-body text-sm leading-relaxed text-muted-foreground">{guide.description}</p>
                 <span className="inline-block mt-5 font-body text-xs text-gold underline">Read the guide →</span>

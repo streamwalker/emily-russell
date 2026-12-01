@@ -1,5 +1,491 @@
 [
   {
+    "key": "flood",
+    "slug": "san-antonio-flood-risk-homebuyer-checklist",
+    "title": "How to Check Flood Risk Before Buying a San Antonio Home",
+    "description": "Compare FEMA and local flood maps, seller disclosures, drainage, renovation restrictions and flood insurance before buying a San Antonio home.",
+    "published": "2026-12-01",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "Before you commit to a San Antonio home, look up the exact address on FEMA’s flood map, compare it with the San Antonio River Authority’s local mapping, review available property records, and get a flood-insurance quote. Keep the map date and your questions together so your lender, insurer, and local floodplain office can help resolve anything unclear."
+      },
+      {
+        "kind": "paragraph",
+        "text": "A listing photo cannot show you the full drainage picture. These checks help you compare properties using the same questions, whether you are buying a resale home or choosing a new-construction lot."
+      },
+      {
+        "kind": "heading",
+        "text": "Start with the exact property address"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Search the property address in FEMA’s Flood Map Service Center. Locate the building, not just the address marker, and save the relevant map for your records. Note the flood zone, map panel, and effective date. Ask about any property-specific map amendments or revisions if the seller provides documents that appear to conflict with the map. For a new lot that does not search correctly, use the parcel information and ask the local floodplain office for help identifying it.",
+        "links": [
+          {
+            "label": "FEMA’s Flood Map Service Center",
+            "url": "https://msc.fema.gov/portal/home"
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "Save the map panel, effective date, flood-zone label, and any map-change documents that apply. FEMA identifies the Map Service Center as the official source for flood-hazard information produced under the National Flood Insurance Program. Its maps and related products are available without a purchase."
+      },
+      {
+        "kind": "paragraph",
+        "text": "",
+        "links": [
+          {
+            "label": "FEMA Flood Map Service Center and available map products",
+            "url": "https://msc.fema.gov/msccontent/FEMA_Hazard_Products_Direct_Download.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "",
+        "links": [
+          {
+            "label": "FEMA Flood Map Service Center",
+            "url": "https://msc.fema.gov/portal/home"
+          }
+        ]
+      },
+      {
+        "kind": "heading",
+        "text": "Compare the effective map with local flood information"
+      },
+      {
+        "kind": "paragraph",
+        "text": "The San Antonio River Authority provides floodplain information for Bexar, Wilson, Karnes, and Goliad counties. Its maps page also links to a Draft Floodplain Viewer. Draft areas are under FEMA review, so check whether the layer you are viewing is effective or proposed before drawing a conclusion."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Keep both findings in your property file. If the maps differ, ask the floodplain office that serves the property to explain which information applies to your purchase and any planned improvements. The River Authority cautions that its reference maps are not an on-the-ground survey or a substitute for engineering or legal work."
+      },
+      {
+        "kind": "paragraph",
+        "text": "",
+        "links": [
+          {
+            "label": "San Antonio River Authority maps and reports",
+            "url": "https://www.sariverauthority.org/maps-reports/"
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "Also remember that a home outside a mapped floodplain can still flood. The River Authority specifically warns that actual risk can extend beyond the mapped boundary. Avoid using “outside the floodplain” as shorthand for “flood-free.”"
+      },
+      {
+        "kind": "paragraph",
+        "text": "",
+        "links": [
+          {
+            "label": "San Antonio River Authority home flood-risk guidance",
+            "url": "https://www.sariverauthority.org/services/flood-risk/assessing-your-homes-flood-risk/"
+          }
+        ]
+      },
+      {
+        "kind": "heading",
+        "text": "Understand what the zone label means"
+      },
+      {
+        "kind": "paragraph",
+        "text": "A Special Flood Hazard Area has a 1% annual chance of a flood of the mapped severity. The familiar term “100-year flood” describes probability, not a schedule. It does not mean that a flood gives a property a century of protection afterward."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Zones beginning with A identify high-risk inland flood areas. Zone X can describe different levels of risk depending on shading, so read the map legend rather than relying on the letter alone. Have the lender or floodplain office clarify a boundary that crosses a lot or lies close to the home."
+      },
+      {
+        "kind": "paragraph",
+        "text": "",
+        "links": [
+          {
+            "label": "National Flood Insurance Program flood maps and zones",
+            "url": "https://agents.floodsmart.gov/articles/flood-maps-and-zones"
+          }
+        ]
+      },
+      {
+        "kind": "heading",
+        "text": "Read the disclosure and ask for supporting records"
+      },
+      {
+        "kind": "paragraph",
+        "text": "When a Seller’s Disclosure Notice is provided, read the water and flood sections closely. The current TREC form asks about improper drainage, previous water penetration from a natural flood event, floodplain location, flood insurance, insurance claims, and certain disaster assistance. Follow up on checked items and attached explanations."
+      },
+      {
+        "kind": "paragraph",
+        "text": "The notice reports the seller’s knowledge as of the signing date. TREC’s form makes clear that it is not a warranty or a replacement for inspections. Ask about repair records, drainage work, available elevation information, and permits. For a transaction with different disclosure requirements, have your agent or attorney explain what documents you can obtain."
+      },
+      {
+        "kind": "paragraph",
+        "text": "",
+        "links": [
+          {
+            "label": "TREC Seller’s Disclosure Notice Form 55-1",
+            "url": "https://www.trec.texas.gov/forms/sellers-disclosure-notice"
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "For a resale home, the Texas Department of Insurance also recommends asking the owner for a CLUE report, which shows the property’s recent insurance claims. Review questions about past claims and future coverage with your insurance agent."
+      },
+      {
+        "kind": "paragraph",
+        "text": "",
+        "links": [
+          {
+            "label": "Texas Department of Insurance questions before buying a home",
+            "url": "https://www.tdi.texas.gov/blog/ask-these-questions-before-you-buy-and-insure-your-home.html"
+          }
+        ]
+      },
+      {
+        "kind": "heading",
+        "text": "Get the insurance answer before you finalize your budget"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Most homeowners policies do not cover flooding after a storm. Ask a licensed insurance agent about separate flood coverage for the building and your belongings, and compare the limits, deductibles, exclusions, and effective dates. A property-specific quote is more useful than a citywide average."
+      },
+      {
+        "kind": "paragraph",
+        "text": "",
+        "links": [
+          {
+            "label": "Texas Department of Insurance flood-insurance guidance",
+            "url": "https://www.tdi.texas.gov/consumer/storms/flood-insurance.html"
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "Flood insurance is generally required for a home in a Special Flood Hazard Area when the mortgage comes from a federally regulated or insured lender. A lender may require coverage elsewhere, too. Ask your lender for its determination and coverage requirements for the exact property."
+      },
+      {
+        "kind": "paragraph",
+        "text": "",
+        "links": [
+          {
+            "label": "FEMA map changes and flood-insurance requirements",
+            "url": "https://agents.floodsmart.gov/sites/default/files/map-changes-flood-insurance-what-property-owners-need-know_brochure_dec18.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "NFIP coverage usually has a 30-day waiting period, with exceptions that can apply when a policy is purchased in connection with a mortgage. Ask the agent to confirm the actual start date in writing rather than assuming coverage begins when you request a quote."
+      },
+      {
+        "kind": "paragraph",
+        "text": "",
+        "links": [
+          {
+            "label": "National Flood Insurance Program policy timing",
+            "url": "https://www.floodsmart.gov/get-insured/buy-a-policy"
+          }
+        ]
+      },
+      {
+        "kind": "heading",
+        "text": "Check drainage and future improvement plans"
+      },
+      {
+        "kind": "paragraph",
+        "text": "During your inspection, ask about visible drainage concerns and whether a specialist should evaluate them. If you want to add a patio, pool, outbuilding, or fill, check the rules before treating that future project as part of the home’s value to you."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Bexar County Public Works reviews construction near the 1% annual-chance floodplain and may require an engineer’s flood study. Confirm which city or county has jurisdiction over the address and ask that office about permits. A builder’s plan or an existing fence does not answer the permitting question for your project."
+      },
+      {
+        "kind": "paragraph",
+        "text": "",
+        "links": [
+          {
+            "label": "Bexar County floodplain development permits",
+            "url": "https://www.bexar.org/1492/Floodplain-Development-Permits"
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "A home may look suitable for an addition, detached workspace, or other improvement while its lot has restrictions worth investigating. San Antonio’s Development Services guidance says floodplain permit review may be required when the regulatory floodplain crosses part of a lot, even if the proposed construction does not touch that boundary.",
+        "links": [
+          {
+            "label": "City guidance",
+            "url": "https://www.sanantonio.gov/DSD/Resources/FAQs"
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "Describe your intended project to the appropriate local permitting office before treating it as feasible. For a property outside San Antonio’s jurisdiction, verify which city or county office handles the review. Avoid estimating permit requirements from a real estate listing."
+      },
+      {
+        "kind": "paragraph",
+        "text": "For properties within the City of San Antonio, Public Works lists assistance with drainage and property protection, including one-on-one site visits. Its flood-information page also provides an elevation-certificate contact and links to Bexar County's low-water-crossing information.",
+        "links": [
+          {
+            "label": "flood-information page",
+            "url": "https://www.sa.gov/Directory/Departments/PWD/Storm-Water/Know-Your-Flood-Risk"
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "Consider the routes you would use to reach work, school, or essential services. Review them in advance and follow current closures during a storm. Never enter floodwater to test a route or investigate a property."
+      },
+      {
+        "kind": "heading",
+        "text": "Your property file before a purchase decision"
+      },
+      {
+        "kind": "list",
+        "items": [
+          "The exact address and parcel or lot information",
+          "The effective FEMA map, map date, zone, and relevant map changes",
+          "Local draft-map findings and any questions sent to the floodplain office",
+          "Available disclosure, claims, repair, and inspection records",
+          "A written flood-insurance quote and confirmed coverage start date",
+          "The lender’s insurance requirements and unresolved permit questions"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "Discuss unresolved findings with your agent and the appropriate specialist before the deadlines in your contract. Keep the answers with the documents so you can compare homes without relying on memory or a verbal assurance."
+      },
+      {
+        "kind": "heading",
+        "text": "Questions San Antonio buyers ask"
+      },
+      {
+        "kind": "heading",
+        "text": "Does a new construction home need the same checks?"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Yes. Check the specific lot, current and draft maps, drainage information, insurance quote, and permitting questions. New construction alone does not establish a property’s flood risk."
+      },
+      {
+        "kind": "heading",
+        "text": "Can I compare risk by neighborhood or ZIP code?"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Use the exact address and lot. The map boundary, building location, and available property records matter more than a broad neighborhood label."
+      },
+      {
+        "kind": "heading",
+        "text": "Should I skip a home because a map raises a concern?"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Get the concern explained first. A floodplain professional can address mapping and development questions; your insurer and lender can clarify coverage and cost. Those answers help you decide whether the property fits your plans and budget."
+      },
+      {
+        "kind": "heading",
+        "text": "Ask Emily about your San Antonio home search"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Have a property or new-construction lot in mind? Contact Emily Russell to discuss your home search and the questions to raise before you commit."
+      },
+      {
+        "kind": "paragraph",
+        "text": "This guide is general information, not a property-specific flood determination or insurance, engineering, lending, or legal advice. Maps, requirements, and coverage can change. Confirm them with the relevant agency and qualified professional for the address you are considering."
+      }
+    ]
+  },
+  {
+    "key": "inspection-report",
+    "slug": "san-antonio-home-inspection-report-guide",
+    "title": "Reading a Texas Home Inspection Report in San Antonio",
+    "description": "Understand inspected, not inspected and deficient labels, organize follow-up questions, and review repair issues before your purchase deadlines.",
+    "published": "2026-12-01",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "Your home inspection report arrives, and the first thing you notice is the number of items marked deficient. Before you decide what those findings mean for your San Antonio purchase, read the explanations, check what could not be inspected, and leave time for follow-up."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Use this approach whether you are considering a resale home or a completed new-construction home. Your contract and inspection agreement determine the next steps available to you."
+      },
+      {
+        "kind": "heading",
+        "text": "Start with the inspection scope"
+      },
+      {
+        "kind": "paragraph",
+        "text": "A Texas real estate inspection is a limited visual review and basic performance check of the home at the time of inspection. It does not uncover every hidden condition. TREC's standards do not require specialized equipment such as sewer-line cameras or thermal imaging equipment. Ask what services are included and whether a concern needs a separate evaluation.",
+        "links": [
+          {
+            "label": "TREC Standards of Practice",
+            "url": "https://www.trec.texas.gov/node/634"
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "Before booking, write down your contract's relevant dates, confirm access and utilities with the appropriate parties, and ask when the written report will arrive. Leave room to read it and arrange any follow-up. An appointment on the last available day leaves little room for an unanswered question."
+      },
+      {
+        "kind": "heading",
+        "text": "Read the boxes together"
+      },
+      {
+        "kind": "paragraph",
+        "text": "The Texas Property Inspection Report uses four labels:"
+      },
+      {
+        "kind": "list",
+        "items": [
+          "I means inspected. It can mean that only part of a system was inspected.",
+          "NI means not inspected, including a system that could not be fully inspected because of a limitation.",
+          "NP means not present.",
+          "D means deficient under the inspection standards."
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "More than one box can apply to the same system. TREC's instructions require an explanation when multiple boxes are checked. For example, I and NI together indicate a partial inspection. Read the accompanying comment to understand what was and was not examined.",
+        "links": [
+          {
+            "label": "TREC report instructions",
+            "url": "https://www.trec.texas.gov/sites/default/files/pdf-forms/REI%207-6%20Instruction%20Sheet.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "Do not treat an I as a blanket assurance that everything is fine. The explanation beside the checkbox is what gives the finding meaning."
+      },
+      {
+        "kind": "heading",
+        "text": "Turn each concern into a useful question"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Make a short follow-up list with four entries for each concern: report page, location, unanswered question, and person who can answer it."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Here is an illustrative example, not a finding about a particular house. Suppose the report marks the roof structure and attic I and NI, with a comment explaining that stored items blocked access. Your next question is: “Which areas remain unexamined, and can access be arranged for another inspection before my decision deadline?”"
+      },
+      {
+        "kind": "paragraph",
+        "text": "For a cooling-system concern, record the inspector's actual finding and ask whether an HVAC specialist needs to evaluate it. For a roof concern, ask what additional evaluation would clarify the condition and repair scope. Avoid turning a photo into your own diagnosis or assuming that a seller's explanation resolves the issue."
+      },
+      {
+        "kind": "paragraph",
+        "text": "TREC encourages buyers to attend the inspection when possible, ask questions, read the full report, and follow up on recommended evaluations before contractual time limits expire.",
+        "links": [
+          {
+            "label": "TREC buyer guidance",
+            "url": "https://www.trec.texas.gov/article/what-should-i-tell-my-client-when-employing-inspector"
+          }
+        ]
+      },
+      {
+        "kind": "heading",
+        "text": "Separate findings from repair negotiations"
+      },
+      {
+        "kind": "paragraph",
+        "text": "An item marked D does not, by itself, require the seller to repair it. The report also does not establish that the home is insurable or covered by a warranty. These limitations appear in the introductory pages of TREC's report form.",
+        "links": [
+          {
+            "label": "TREC Property Inspection Report",
+            "url": "https://www.trec.texas.gov/sites/default/files/pdf-forms/REI%207-6.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "Discuss the findings with your agent and use qualified professionals for evaluations and estimates. Ask your attorney about legal rights or unclear contract language. Keep requests specific: identify the item, location, proposed work, and how completion would be documented. Do not assume that sending a repair request extends any deadline."
+      },
+      {
+        "kind": "paragraph",
+        "text": "If you are buying from a builder, confirm the inspection-access process, response procedure, and deadlines in your actual agreement. Avoid borrowing a timeline from someone else's purchase."
+      },
+      {
+        "kind": "heading",
+        "text": "Keep a record through closing"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Save the full report, specialist findings, estimates, and any written repair agreement together. Before closing, compare the agreed work with the available completion records and discuss whether a reinspection is appropriate. TREC's standard report explains that follow-up verification of repairs is not automatically part of the inspector's required service. Arrange any additional visit explicitly.",
+        "links": [
+          {
+            "label": "TREC Property Inspection Report",
+            "url": "https://www.trec.texas.gov/sites/default/files/pdf-forms/REI%207-6.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "Your goal is to understand the remaining uncertainty while you still have time to make a decision. A readable follow-up list is more useful than a repair request copied from every highlighted line."
+      },
+      {
+        "kind": "heading",
+        "text": "Frequently asked questions"
+      },
+      {
+        "kind": "heading",
+        "text": "Can inspected and not inspected both be checked?"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Yes. A system may have been inspected only in part. The inspector must explain what was inspected, what was not, and why.",
+        "links": [
+          {
+            "label": "TREC report instructions",
+            "url": "https://www.trec.texas.gov/sites/default/files/pdf-forms/REI%207-6%20Instruction%20Sheet.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "heading",
+        "text": "Does a deficiency mean the seller must fix it?"
+      },
+      {
+        "kind": "paragraph",
+        "text": "No. The report itself creates no repair obligation. Review your contract and any proposed repair agreement with your agent or attorney.",
+        "links": [
+          {
+            "label": "TREC Property Inspection Report",
+            "url": "https://www.trec.texas.gov/sites/default/files/pdf-forms/REI%207-6.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "heading",
+        "text": "Is a sewer camera inspection automatically included?"
+      },
+      {
+        "kind": "paragraph",
+        "text": "No. TREC's minimum standards do not require sewer-line cameras. Ask the inspector about the contracted scope and any recommended specialist evaluation.",
+        "links": [
+          {
+            "label": "TREC Standards of Practice",
+            "url": "https://www.trec.texas.gov/node/634"
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "text": "General buyer education. Property conditions and contract rights require advice specific to your transaction."
+      }
+    ]
+  },
+  {
     "key": "historic",
     "slug": "san-antonio-historic-home-buying-checklist",
     "title": "Buying a Historic Home in San Antonio",
@@ -252,6 +738,16 @@
         ]
       },
       {
+        "kind": "paragraph",
+        "text": "Bexar County’s permit page identifies separate processes for building, floodplain, right-of-way and septic matters. A search of San Antonio’s building records may not answer those questions. Ask the responsible office which records apply to the property and the work performed.",
+        "links": [
+          {
+            "label": "Bexar County permit resources",
+            "url": "https://www.bexar.org/1462/Permits"
+          }
+        ]
+      },
+      {
         "kind": "heading",
         "text": "Search the appropriate records",
         "links": []
@@ -302,9 +798,21 @@
         ]
       },
       {
+        "kind": "paragraph",
+        "text": "Review the results and comments rather than stopping at the permit’s issued status. If the record is unclear, ask the permitting office what remains open and whether the required final inspections for that project have been completed."
+      },
+      {
         "kind": "heading",
         "text": "Compare the records with the renovation story",
         "links": []
+      },
+      {
+        "kind": "paragraph",
+        "text": "Ask the seller for a list of major improvements, approximate dates and any permit numbers, plans or contractor paperwork available. Compare each project with the description in the record. A roof permit, for example, would not by itself document a separate room addition."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Keep the address, permit number, work description and date together. When an improvement spans several kinds of work, ask Development Services which related permits and inspections should appear. Avoid treating one record as an answer for every change to the home."
       },
       {
         "kind": "paragraph",
@@ -355,7 +863,8 @@
         "kind": "paragraph",
         "text": "Not necessarily. Coverage, retention, jurisdiction and permit exemptions can affect results. Ask Development Services about the project."
       }
-    ]
+    ],
+    "modified": "2026-12-01"
   },
   {
     "key": "cps",
