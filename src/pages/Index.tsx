@@ -11,7 +11,6 @@ import { trackPageView, trackLinkClick } from "@/lib/analyticsTracker";
 import EmilyPhoto from "@/assets/Emily_Russell.png";
 import NuBuildLogo from "@/assets/nubuild_logo.png";
 import FathomEHO from "@/assets/fathom_eho.png";
-import { REDBIRD_RANCH, verifiedValue } from "@/data/communities";
 
 /* ── Lead Sync Helper ── */
 async function syncLead(data: Record<string, string>) {
@@ -49,55 +48,6 @@ const BLOG_POSTS = [
   { title: "First-Time Buyer in San Antonio? Here's Your Complete Checklist", cat: "Buyer Tips", date: "Mar 2026", read: "7 min", img: "https://images.unsplash.com/photo-1560520031-3a4dc4e9de0c?w=400&q=80" },
   { title: "Relocating to San Antonio: Everything You Need to Know in 2026", cat: "Relocation", date: "Feb 2026", read: "8 min", img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&q=80" },
 ];
-
-const usdWhole = (n: number) => `$${n.toLocaleString("en-US")}`;
-const redbirdPrice = verifiedValue(REDBIRD_RANCH.startingPrice);
-const redbirdDistricts = verifiedValue(REDBIRD_RANCH.schoolDistricts);
-
-type HomeDeal = {
-  name: string;
-  /** Only rendered when we have a sourced figure. */
-  price?: string;
-  location: string;
-  features: string[];
-  /** School line rendered separately so it can carry a link to the guide. */
-  schoolNote?: { text: string; to?: string };
-  img: string;
-  tag: string;
-};
-
-const NEW_HOME_DEALS: HomeDeal[] = [
-  {
-    name: verifiedValue(REDBIRD_RANCH.name) ?? "Redbird Ranch",
-    price: redbirdPrice ? usdWhole(redbirdPrice) : undefined,
-    location: verifiedValue(REDBIRD_RANCH.area) ?? "Far west side, Potranco corridor",
-    features: ["Brick, stone & siding exteriors", "Community pool & parks"],
-    schoolNote: {
-      text: redbirdDistricts?.length
-        ? `Split between ${redbirdDistricts.join(" & ")}`
-        : "School district varies by section",
-      to: "/redbird-ranch-school-district",
-    },
-    img: verifiedValue(REDBIRD_RANCH.heroImage) ?? "/communities/redbird-ranch.jpg",
-    tag: "Best Value",
-  },
-  {
-    name: "Ladera",
-    location: "Gated Master-Planned Community",
-    features: ["Coventry Homes builder", "Resort-style amenities", "Hill Country views"],
-    img: "/communities/ladera.jpg",
-    tag: "Gated Community",
-  },
-  {
-    name: "Stillwater Ranch",
-    location: "Northwest San Antonio",
-    features: ["Resort-style pool & splash pad", "Miles of hike & bike trails"],
-    schoolNote: { text: "Confirm school attendance directly with the district for your lot" },
-    img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80",
-    tag: "Resort Living",
-  },
-];
-
 
 const NAV_ITEMS: [string, string][] = [["Home","home"],["About","about"],["Sales","sales"],["Areas","areas"],["New Homes","newhomes"],["Rent vs. Buy","/rent-vs-buy"],["Reviews","reviews"],["FAQ","faq"],["Blog","blog"],["Contact","contact"]];
 const PORTAL_LINK = "/portal";
@@ -526,72 +476,12 @@ export default function Index() {
       </section>
 
       {/* ═══════════ FEATURED NEW HOME DEALS ═══════════ */}
-      <section id="newhomes" className="py-[92px] px-10 bg-cream">
-        <div className="max-w-[1280px] mx-auto">
-          <FadeIn>
-            <div className="text-center mb-12">
-              <div className="flex items-center justify-center gap-3 mb-4">
-                <img src={NuBuildLogo} alt="NuBuild Homes" className="h-10 object-contain" />
-              </div>
-              <div className="er-label">In Partnership with NuBuild</div>
-              <h2 className="er-heading">Featured New Home <span className="italic text-gold">Deals</span></h2>
-              <p className="er-body max-w-[540px] mx-auto mt-3">
-                Exclusive new construction opportunities in San Antonio's most sought-after communities — curated by Emily with builder incentives you won't find anywhere else.
-              </p>
-            </div>
-          </FadeIn>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-[22px]">
-            {NEW_HOME_DEALS.map((deal, i) => (
-              <FadeIn key={i} delay={i * 0.1}>
-                <div className="card-hover bg-white overflow-hidden flex flex-col h-full">
-                  <div className="relative overflow-hidden">
-                    <img className="img-zoom w-full h-56 object-cover block" src={deal.img} alt={deal.name} />
-                    <div className="absolute top-3.5 left-3.5 bg-gold text-white py-1 px-3 font-body text-[9.5px] tracking-[2px] uppercase font-medium">
-                      {deal.tag}
-                    </div>
-                  </div>
-                  <div className="py-[22px] px-[22px] flex flex-col flex-1">
-                    <div className="font-body text-[10px] tracking-[2px] uppercase text-gold font-medium mb-1">{deal.location}</div>
-                    <h3 className="font-display text-xl font-medium text-charcoal mb-1">{deal.name}</h3>
-                    <div className="font-display text-2xl text-gold mb-3">
-                      {deal.price ? `Starting from ${deal.price}` : "Ask for current pricing"}
-                    </div>
-                    <ul className="flex-1 mb-5">
-                      {deal.features.map((f, j) => (
-                        <li key={j} className="font-body text-[13px] text-slate-er mb-1.5 flex items-start gap-2">
-                          <span className="text-gold mt-0.5 text-xs">✦</span>
-                          {f}
-                        </li>
-                      ))}
-                      {deal.schoolNote && (
-                        <li className="font-body text-[13px] text-slate-er mb-1.5 flex items-start gap-2">
-                          <span className="text-gold mt-0.5 text-xs">✦</span>
-                          {deal.schoolNote.to ? (
-                            <Link to={deal.schoolNote.to} className="underline hover:text-gold transition-colors">
-                              {deal.schoolNote.text}
-                            </Link>
-                          ) : (
-                            deal.schoolNote.text
-                          )}
-                        </li>
-                      )}
-                    </ul>
-
-                    <a
-                      href="https://nubuildhomes.com/markets/san-antonio/#get-deal"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-er-primary no-underline text-center block"
-                    >
-                      Get This Deal
-                    </a>
-                  </div>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
+      <section id="newhomes" className="bg-cream py-16 px-6"><div className="mx-auto max-w-3xl space-y-4">
+        <h2 className="er-heading">Compare quick move-ins and builder incentives</h2>
+        <p>Ask for a dated, written offer for the specific home. Compare the available closing date, price with lot and options, credit amount, lender requirements, and offer expiration.</p>
+        <p>For a payment comparison, ask for the rate, loan term, down payment, taxes, insurance, HOA dues and any mortgage insurance. For a temporary rate buydown, request the payment for each year and after the buydown ends.</p>
+        <Link className="btn-er-primary" to={"/quick-move-ins"+location.search}>Request this week’s availability</Link>
+      </div></section>
 
       {/* ═══════════ TOOLS & CALCULATORS ═══════════ */}
       <section id="tools" className="py-[92px] px-10 bg-[hsl(var(--blush))]/30">
@@ -603,12 +493,11 @@ export default function Index() {
                 Should You Rent or Buy in <span className="italic text-gold">San Antonio</span>?
               </h2>
               <p className="er-body max-w-[560px] mx-auto mb-7">
-                Use our free 2026 calculator with real San Antonio property tax, insurance, and HOA data
-                to find your break-even point in seconds.
+                Enter your own rent, purchase price and financing assumptions to compare monthly and upfront costs.
               </p>
               <div className="grid grid-cols-2 gap-x-6 gap-y-2 max-w-[440px] mx-auto mb-9 text-left text-sm text-charcoal/80">
-                <div>✦ Live mortgage rates</div>
-                <div>✦ Local tax rates</div>
+                <div>✦ Adjustable mortgage rate</div>
+                <div>✦ Estimated property taxes</div>
                 <div>✦ Break-even analysis</div>
                 <div>✦ 30-year projections</div>
               </div>

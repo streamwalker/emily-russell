@@ -1,0 +1,29 @@
+-- Provider adapters write an event only after consent and source verification.
+create table public.lead_activity_sources (
+  kind text primary key check(kind in ('alert','inbound_text','appointment')),
+  tracking_since timestamptz not null
+);
+create table public.lead_activity (
+  id uuid primary key default gen_random_uuid(),
+  lead_id uuid references public.leads(id) on delete set null,
+  kind text not null references public.lead_activity_sources(kind),
+  provider_event_id text not null,
+  occurred_at timestamptz not null,
+  unique(kind,provider_event_id)
+);
+alter table public.lead_activity_sources enable row level security;
+alter table public.lead_activity enable row level security;
+revoke all on public.lead_activity,public.lead_activity_sources from anon,authenticated;
+grant select on public.lead_activity,public.lead_activity_sources to authenticated;
+create policy "Admin activity sources" on public.lead_activity_sources for select to authenticated using(public.has_role(auth.uid(),'admin'));
+create policy "Admin lead activity" on public.lead_activity for select to authenticated using(public.has_role(auth.uid(),'admin'));
+grant all on public.lead_activity,public.lead_activity_sources to service_role;
+create index lead_activity_kind_time on public.lead_activity(kind,occurred_at);
+create function public.weekly_lead_activity() returns table(kind text, events bigint)
+language sql stable security invoker set search_path = '' as $$
+  select s.kind, count(a.id) from public.lead_activity_sources s
+  left join public.lead_activity a on a.kind=s.kind and a.occurred_at >= now()-interval '7 days'
+  where s.tracking_since <= now()-interval '7 days' group by s.kind
+$$;
+revoke all on function public.weekly_lead_activity() from public, anon;
+grant execute on function public.weekly_lead_activity() to authenticated;

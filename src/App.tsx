@@ -87,6 +87,7 @@ const App = () => (
         <ErrorBoundary>
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/quick-move-ins" element={<RequestPage weekly/>}/>
             <Route path="/home-value" element={<RequestPage/>}/>
             <Route path="/comparison-request" element={<RequestPage calculator/>}/>
             <Route path="/search-areas/:slug" element={<SearchArea />} />

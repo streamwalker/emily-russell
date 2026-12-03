@@ -788,6 +788,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      weekly_lead_activity: { Args: Record<string, never>; Returns: {kind: string; events: number}[] }
+
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean

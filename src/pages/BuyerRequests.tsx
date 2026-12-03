@@ -45,7 +45,7 @@ export default function BuyerRequests({initialOffer = "shortlist"}: {initialOffe
   }
   return <section id="buyer-requests" aria-labelledby="request-title" className="bg-warm px-6 py-14">
     <div className="mx-auto max-w-3xl space-y-5">
-      <h2 id="request-title" className="font-display text-4xl">{initialOffer==="valuation"?"Request a home value review":initialOffer==="calculator"?"Request your comparison":"Start your San Antonio home search"}</h2>
+      <h2 id="request-title" className="font-display text-4xl">{initialOffer==="weekly"?"Request this week’s quick move-ins":initialOffer==="valuation"?"Request a home value review":initialOffer==="calculator"?"Request your comparison":"Start your San Antonio home search"}</h2>
       <p>Choose what you need and how Emily can follow up.</p>
       {state === "received" ? <p role="status">Emily’s lead inbox received your request.</p> :
       <form onSubmit={submit} className="grid gap-4">

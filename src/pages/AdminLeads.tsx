@@ -281,7 +281,7 @@ export default function AdminLeads() {
                         {new Date(l.created_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}
                       </div>
                     </TableCell>
-                    <TableCell className="font-medium">{l.name}</TableCell>
+                    <TableCell className="font-medium"><button type="button" onClick={()=>setSelectedLead(l)} className="text-left underline">{l.name}</button></TableCell>
                     <TableCell>
                       <div className="flex flex-col gap-0.5 text-xs">
                         <a

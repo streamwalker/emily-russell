@@ -92,7 +92,7 @@ test("homepage to private lead inbox, including opt-ins, failures and retry", as
     await page.goto("/portal/admin/leads");
     await expect(page.getByRole("heading",{name:"Recent Leads"})).toBeVisible();
     await expect(page.getByRole("row").filter({hasText:"Synthetic Buyer"})).toHaveCount(6);
-    await page.getByRole("row").filter({hasText:"Synthetic Buyer"}).first().click();
+    await page.getByRole("button",{name:"Synthetic Buyer",exact:true}).first().click();
     await expect(page.getByText(/"area": "Synthetic area"/)).toBeVisible();
   } finally {
     await new Promise<void>(ok=>server.close(()=>ok()));db.close();rmSync(dir,{recursive:true,force:true});
