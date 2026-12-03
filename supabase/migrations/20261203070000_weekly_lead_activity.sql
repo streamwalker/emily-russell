@@ -27,3 +27,33 @@ language sql stable security invoker set search_path = '' as $$
 $$;
 revoke all on function public.weekly_lead_activity() from public, anon;
 grant execute on function public.weekly_lead_activity() to authenticated;
+
+-- Only a verified inbound provider adapter may write these contact-wide stops.
+create table public.followup_stops (
+  channel text not null check(channel in ('email','sms')),
+  recipient text not null,
+  reason text not null check(reason in ('reply','opt_out')),
+  recorded_at timestamptz not null default now(),
+  primary key(channel,recipient,reason)
+);
+alter table public.followup_stops enable row level security;
+revoke all on public.followup_stops from anon,authenticated;
+grant select,insert on public.followup_stops to service_role;
+
+-- Worker-only read model. Unknown, unconsented, stopped and paused requests are excluded.
+create view public.followup_candidates with (security_invoker = true) as
+select l.id, l.created_at, c.channel, c.recipient, l.metadata
+from public.leads l
+cross join lateral (values
+ ('email',lower(trim(l.email))),('sms',regexp_replace(coalesce(l.phone,''),'[^0-9]','','g'))
+) c(channel,recipient)
+where l.source='buyer_request' and c.recipient<>''
+and (l.metadata->>'reply_channel'=c.channel or l.metadata->>(c.channel||'_updates')='true')
+and not exists (
+ select 1 from public.followup_stops s where
+ (s.channel='email' and s.recipient=lower(trim(l.email)) or
+  s.channel='sms' and s.recipient=regexp_replace(coalesce(l.phone,''),'[^0-9]','','g'))
+ and (s.reason='reply' or s.channel=c.channel)
+);
+revoke all on public.followup_candidates from public,anon,authenticated;
+grant select on public.followup_candidates to service_role;

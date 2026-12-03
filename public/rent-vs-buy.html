@@ -2435,57 +2435,8 @@
 
 <script>
   // ===== Lightweight analytics tracker =====
-  var ANALYTICS = (function(){
-    var SUPA_URL = 'https://vkkguobxdilogwhqdtur.supabase.co';
-    var SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZra2d1b2J4ZGlsb2d3aHFkdHVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5ODM2NzksImV4cCI6MjA5MDU1OTY3OX0.aS_GOPvcqqTACd3kMpQlOeByWl4UciVJuenis8OxxX0';
-    function sid(){
-      try {
-        var k = 'rvb_session_id';
-        var s = sessionStorage.getItem(k);
-        if (!s) {
-          s = 'rvb_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,10);
-          sessionStorage.setItem(k, s);
-        }
-        return s;
-      } catch(e){ return 'rvb_anon'; }
-    }
-    function track(event_type, target, label){
-      try {
-        var payload = {
-          event_type: event_type,
-          target: target || null,
-          label: label || null,
-          page: '/rent-vs-buy',
-          referrer: document.referrer || null,
-          user_agent: navigator.userAgent || null,
-          session_id: sid()
-        };
-        var url = SUPA_URL + '/rest/v1/analytics_events';
-        var body = JSON.stringify(payload);
-        var headers = {
-          'Content-Type': 'application/json',
-          'apikey': SUPA_KEY,
-          'Authorization': 'Bearer ' + SUPA_KEY,
-          'Prefer': 'return=minimal'
-        };
-        fetch(url, { method: 'POST', headers: headers, body: body, keepalive: true }).catch(function(){});
-      } catch(e){ /* silent */ }
-    }
-    // Debounced per-field tracking — fires 800ms after last change
-    var fieldTimers = {};
-    function trackField(name, value){
-      try {
-        if (fieldTimers[name]) clearTimeout(fieldTimers[name]);
-        fieldTimers[name] = setTimeout(function(){
-          track('calculator_interact', name, String(value).slice(0, 60));
-        }, 800);
-      } catch(e){ /* silent */ }
-    }
-    function trackCTA(label, href){
-      try { track('cta_click', label, href || null); } catch(e){}
-    }
-    return { track: track, trackField: trackField, trackCTA: trackCTA, sid: sid };
-  })();
+  // Calculator inputs stay in the browser unless the visitor requests a copy.
+  var ANALYTICS = {track:function(){},trackCTA:function(){},trackField:function(){}};
 
   // ===== Calculator field interaction tracking =====
   (function(){

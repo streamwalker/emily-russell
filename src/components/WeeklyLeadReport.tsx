@@ -19,6 +19,7 @@ export default function WeeklyLeadReport(){
         const match=activity.data?.find(row=>row.kind===kind);
         result[label]=activity.error||!match?null:match.events;
       }
+      if(import.meta.env.VITE_ENABLE_SITE_ANALYTICS!=="true")result["Page views"]=null;
       if(mounted)setCounts(result);
     }
     void load();return ()=>{mounted=false};

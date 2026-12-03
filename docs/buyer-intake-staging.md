@@ -11,3 +11,5 @@ Release gate: The production project is vkkguobxdilogwhqdtur. The connected Supa
 Dashboard activity is read-only and opt-in per event source. Apply the staged schema only in a separately authorized staging database. Set tracking_since only after observing verified inbound events; alerts, inbound texts and appointments remain unavailable until a full week of coverage. Service adapters must deduplicate on kind/provider_event_id. Staged templates are previews only. Require a production suppression store and verified inbound STOP/reply ingestion before enabling any delivery.
 
 Offer publication requires a property-specific written builder source, verified date, expiration, availability, complete costs and credit/lender conditions. No current offers are approved in this revision. Keep the earlier IONOS bundle out of production.
+
+No analytics account is assumed. Analytics is disabled unless explicitly enabled for the approved destination; React tracking also checks cookie consent. The standalone calculator does not send input values to analytics. Verify brokerage/disclosure alignment across both HTML and React before any deployment.

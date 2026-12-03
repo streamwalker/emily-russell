@@ -1,5 +1,8 @@
 import { supabase } from "@/integrations/supabase/client";
 
+function enabled() {
+  return import.meta.env.VITE_ENABLE_SITE_ANALYTICS === "true" && localStorage.getItem("cookie_consent") === "accepted";
+}
 function getSessionId(): string {
   let sid = sessionStorage.getItem("er_session_id");
   if (!sid) {
@@ -10,6 +13,7 @@ function getSessionId(): string {
 }
 
 export function trackPageView(page: string) {
+  if (!enabled()) return () => {};
   const startTime = Date.now();
   const sessionId = getSessionId();
 
@@ -53,6 +57,7 @@ export function trackPageView(page: string) {
 }
 
 export function trackLinkClick(label: string, target: string) {
+  if (!enabled()) return;
   const sessionId = getSessionId();
   Promise.resolve(supabase.from("analytics_events").insert({
     event_type: "link_click",
