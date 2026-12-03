@@ -41,6 +41,7 @@ create table public.followup_stops (
   recipient text not null,
   reason text not null check(reason in ('reply','opt_out')),
   recorded_at timestamptz not null default now(),
+  check(recipient<>'' and recipient=public.followup_recipient(channel,recipient)),
   primary key(channel,recipient,reason)
 );
 alter table public.followup_stops enable row level security;
