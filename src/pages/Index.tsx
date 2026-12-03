@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import BuyerRequests from "./BuyerRequests";
 import buyerGuides from "@/data/buyerGuides.json";
 import { formatGuideDate } from "@/lib/guideDate";
 import { supabase } from "@/integrations/supabase/client";
@@ -15,10 +16,10 @@ import { REDBIRD_RANCH, verifiedValue } from "@/data/communities";
 /* ── Lead Sync Helper ── */
 async function syncLead(data: Record<string, string>) {
   try {
-    const { error } = await supabase.functions.invoke("sync-lead", { body: data });
-    if (error) console.error("Lead sync error:", error);
-  } catch (err) {
-    console.error("Lead sync failed:", err);
+    const { data: result, error } = await supabase.functions.invoke("sync-lead", { body: data });
+    return !error && result?.results?.local?.success === true;
+  } catch {
+    return false;
   }
 }
 
@@ -123,30 +124,6 @@ const AUTHORITY_LINKS = [
 ];
 
 /* ── Helpers ── */
-function AnimatedCounter({ end, suffix = "", prefix = "", duration = 2200 }: { end: number; suffix?: string; prefix?: string; duration?: number }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const started = useRef(false);
-  useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !started.current) {
-        started.current = true;
-        const s = performance.now();
-        const tick = (now: number) => {
-          const p = Math.min((now - s) / duration, 1);
-          const ease = 1 - Math.pow(1 - p, 3);
-          setCount(Math.floor(ease * end));
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      }
-    }, { threshold: 0.3 });
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, [end, duration]);
-  return <span ref={ref}>{prefix}{count}{suffix}</span>;
-}
-
 function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [vis, setVis] = useState(false);
@@ -189,6 +166,8 @@ export default function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [valAddr, setValAddr] = useState("");
   const [valEmail, setValEmail] = useState("");
+  const [valError, setValError] = useState(false);
+  const [contactError, setContactError] = useState(false);
   const [valDone, setValDone] = useState(false);
   const [contactForm, setContactForm] = useState({ name: "", email: "", phone: "", intent: "", message: "" });
   const [contactDone, setContactDone] = useState(false);
@@ -356,7 +335,7 @@ export default function Index() {
             <div className="flex items-center gap-3 mb-5">
               <div className="gold-bar" />
               <span className="font-body text-[10.5px] tracking-[4px] uppercase text-gold-light font-normal">
-                Fathom Realty · San Antonio, TX
+                San Antonio, TX
               </span>
             </div>
           </FadeIn>
@@ -374,17 +353,11 @@ export default function Index() {
           </FadeIn>
           <FadeIn delay={0.36}>
             <div className="flex gap-3.5 flex-wrap">
-              <button className="btn-er-primary" onClick={() => { trackLinkClick("Work With Emily CTA", "#contact"); handleScrollTo("contact"); }}>Work With Emily</button>
+              <button className="btn-er-primary" onClick={() => { handleScrollTo("buyer-requests"); }}>Start my home search</button>
               <button className="btn-outline-light" onClick={() => { trackLinkClick("Home Valuation CTA", "#valuation"); handleScrollTo("valuation"); }}>What's My Home Worth?</button>
             </div>
           </FadeIn>
           <FadeIn delay={0.5}>
-            <div className="flex items-center gap-2 mt-10">
-              <div className="flex">
-                {[...Array(5)].map((_, i) => <span key={i} className="text-gold text-sm mr-0.5">★</span>)}
-              </div>
-              <span className="font-body text-[13px]" style={{ color: "rgba(255,255,255,.6)" }}>5.0 Rating on Zillow · San Antonio's Trusted Agent</span>
-            </div>
             <div className="mt-3">
               <Link to="/trec" className="font-body text-[11px] tracking-[1px] no-underline transition-colors duration-300 hover:text-gold-light" style={{ color: "rgba(255,255,255,.45)" }}>
                 TREC: Information About Brokerage Services | Consumer Protection Notice
@@ -398,24 +371,7 @@ export default function Index() {
         </div>
       </section>
 
-      {/* ═══════════ STATS ═══════════ */}
-      <section className="bg-charcoal py-11 px-10">
-        <div className="max-w-[1100px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          {[
-            { n: 7, s: "", label: "Homes Closed" },
-            { n: 5, s: "", label: "Star Zillow Rating" },
-            { n: 4, s: "+", label: "Years Experience" },
-            { n: 100, s: "%", label: "Client Satisfaction" },
-          ].map((s, i) => (
-            <div key={i}>
-              <div className="font-display font-light text-gold-light" style={{ fontSize: "clamp(34px,4vw,48px)" }}>
-                <AnimatedCounter end={s.n} suffix={s.s} />
-              </div>
-              <div className="font-body text-[10.5px] tracking-[2.5px] uppercase mt-1" style={{ color: "rgba(255,255,255,.45)" }}>{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <BuyerRequests />
 
       {/* ═══════════ HOME VALUATION ═══════════ */}
       <section id="valuation" className="py-[76px] px-10" style={{ background: "linear-gradient(140deg,#2e2722 0%,#1c1c1c 100%)" }}>
@@ -436,12 +392,13 @@ export default function Index() {
                   style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.12)", color: "#fff" }} />
                 <input className="er-input flex-1" placeholder="Email address" value={valEmail} onChange={e => setValEmail(e.target.value)}
                   style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.12)", color: "#fff" }} />
-                <button className="btn-er-primary" onClick={() => {
+                <button className="btn-er-primary" onClick={async () => {
                   if (valAddr && valEmail) {
-                    setValDone(true);
-                    syncLead({ name: "Home Valuation Request", email: valEmail, address: valAddr, form_type: "valuation", intent: "Free Home Valuation" });
+                    const saved = await syncLead({ name: "Home Valuation Request", email: valEmail, address: valAddr, form_type: "valuation", intent: "Free Home Valuation" });
+                    setValDone(saved); setValError(!saved);
                   }
                 }}>Get My Value</button>
+                {valError && <p role="alert">Receipt unconfirmed. <a href="tel:2109120806">Call Emily</a>.</p>}
               </div>
               <p className="font-body text-[11px] mt-2.5" style={{ color: "rgba(255,255,255,.3)" }}>100% free · No obligation · Personalized by Emily</p>
             </FadeIn>
@@ -960,10 +917,11 @@ export default function Index() {
                 </select>
                 <textarea className="er-input" placeholder="Tell me about what you're looking for..." rows={4} value={contactForm.message}
                   onChange={e => setContactForm(p => ({ ...p, message: e.target.value }))} style={{ resize: "vertical" }} />
-                <button className="btn-er-blush self-start" onClick={() => {
-                  setContactDone(true);
-                  syncLead({ name: contactForm.name, email: contactForm.email, phone: contactForm.phone, intent: contactForm.intent, message: contactForm.message, form_type: "contact" });
+                <button className="btn-er-blush self-start" onClick={async () => {
+                  const saved = await syncLead({ name: contactForm.name, email: contactForm.email, phone: contactForm.phone, intent: contactForm.intent, message: contactForm.message, form_type: "contact" });
+                  setContactDone(saved); setContactError(!saved);
                 }}>Send to Emily</button>
+                {contactError && <p role="alert">Receipt unconfirmed. <a href="tel:2109120806">Call Emily</a>.</p>}
               </div>
             ) : (
               <div className="flex items-center justify-center h-full text-center p-9 bg-white">
