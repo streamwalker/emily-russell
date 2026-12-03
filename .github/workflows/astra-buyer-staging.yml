@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 12
     env:
       VITE_BUYER_INTAKE_URL: /test-buyer-intake
-      VITE_SUPABASE_URL: http://127.0.0.1:4198
+      VITE_SUPABASE_URL: http://127.0.0.1:4173/test-db
       VITE_SUPABASE_PUBLISHABLE_KEY: synthetic-local-test
     steps:
       - uses: actions/checkout@v4
@@ -19,5 +19,6 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run build
+      - run: npx vitest run src/lib/followUp.test.ts
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test tests/buyer-intake.spec.ts --workers=1
