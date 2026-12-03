@@ -29,6 +29,42 @@ revoke all on function public.weekly_lead_activity() from public, anon;
 grant execute on function public.weekly_lead_activity() to authenticated;
 
 -- Only a verified inbound provider adapter may write these contact-wide stops.
+create function public.followup_recipient(channel text, address text) returns text
+language sql immutable strict set search_path='' as $
+ select case when channel='email' then lower(trim(address))
+             when channel='sms' and regexp_replace(address,'[^0-9]','','g') ~ '^1?[0-9]{10}
+  channel text not null check(channel in ('email','sms')),
+  recipient text not null,
+  reason text not null check(reason in ('reply','opt_out')),
+  recorded_at timestamptz not null default now(),
+  check(recipient<>'' and recipient=public.followup_recipient(channel,recipient)),
+  primary key(channel,recipient,reason)
+);
+alter table public.followup_stops enable row level security;
+revoke all on public.followup_stops from anon,authenticated;
+grant select,insert on public.followup_stops to service_role;
+
+-- Worker-only read model. Unknown, unconsented, stopped and paused requests are excluded.
+create view public.followup_candidates with (security_invoker = true) as
+select l.id, l.created_at, c.channel, c.recipient, l.metadata
+from public.leads l
+cross join lateral (values
+ ('email',public.followup_recipient('email',l.email)),('sms',public.followup_recipient('sms',l.phone))
+) c(channel,recipient)
+where l.source='buyer_request' and c.recipient<>''
+and (l.metadata->>'reply_channel'=c.channel or l.metadata->>(c.channel||'_updates')='true')
+and not exists (
+ select 1 from public.followup_stops s where
+ (s.channel='email' and s.recipient=public.followup_recipient('email',l.email) or
+  s.channel='sms' and s.recipient=public.followup_recipient('sms',l.phone))
+ and (s.reason='reply' or s.channel=c.channel)
+);
+revoke all on public.followup_candidates from public,anon,authenticated;
+grant select on public.followup_candidates to service_role;
+
+             then '+1'||right(regexp_replace(address,'[^0-9]','','g'),10)
+             else '' end
+$;
 create table public.followup_stops (
   channel text not null check(channel in ('email','sms')),
   recipient text not null,
@@ -45,14 +81,14 @@ create view public.followup_candidates with (security_invoker = true) as
 select l.id, l.created_at, c.channel, c.recipient, l.metadata
 from public.leads l
 cross join lateral (values
- ('email',lower(trim(l.email))),('sms',regexp_replace(coalesce(l.phone,''),'[^0-9]','','g'))
+ ('email',public.followup_recipient('email',l.email)),('sms',public.followup_recipient('sms',l.phone))
 ) c(channel,recipient)
 where l.source='buyer_request' and c.recipient<>''
 and (l.metadata->>'reply_channel'=c.channel or l.metadata->>(c.channel||'_updates')='true')
 and not exists (
  select 1 from public.followup_stops s where
- (s.channel='email' and s.recipient=lower(trim(l.email)) or
-  s.channel='sms' and s.recipient=regexp_replace(coalesce(l.phone,''),'[^0-9]','','g'))
+ (s.channel='email' and s.recipient=public.followup_recipient('email',l.email) or
+  s.channel='sms' and s.recipient=public.followup_recipient('sms',l.phone))
  and (s.reason='reply' or s.channel=c.channel)
 );
 revoke all on public.followup_candidates from public,anon,authenticated;

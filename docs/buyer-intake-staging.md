@@ -13,3 +13,5 @@ Dashboard activity is read-only and opt-in per event source. Apply the staged sc
 Offer publication requires a property-specific written builder source, verified date, expiration, availability, complete costs and credit/lender conditions. No current offers are approved in this revision. Keep the earlier IONOS bundle out of production.
 
 No analytics account is assumed. Analytics is disabled unless explicitly enabled for the approved destination; React tracking also checks cookie consent. The standalone calculator does not send input values to analytics. Verify brokerage/disclosure alignment across both HTML and React before any deployment.
+
+Use followup_recipient(channel,address) when writing a verified suppression event. Read followup_candidates immediately before any future draft or delivery; a reply pauses the lead across its known contacts and a channel opt-out suppresses that destination across requests. Follow-up templates and timing are versioned in src/lib/followUp.mjs. No external delivery is active.
