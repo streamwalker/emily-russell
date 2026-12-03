@@ -5,6 +5,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Component, ErrorInfo, ReactNode } from "react";
+import RequestPage from "./pages/RequestPage";
 import SearchArea from "./pages/SearchArea";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
@@ -86,6 +87,8 @@ const App = () => (
         <ErrorBoundary>
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/home-value" element={<RequestPage/>}/>
+            <Route path="/comparison-request" element={<RequestPage calculator/>}/>
             <Route path="/search-areas/:slug" element={<SearchArea />} />
             <Route path="/communities" element={<Communities />} />
             <Route path="/terms" element={<TermsOfService />} />

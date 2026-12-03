@@ -164,11 +164,11 @@ const scrollTo = (id: string) => {
 /* ── Main Component ── */
 export default function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [valAddr, setValAddr] = useState("");
-  const [valEmail, setValEmail] = useState("");
-  const [valError, setValError] = useState(false);
+
+
+
   const [contactError, setContactError] = useState(false);
-  const [valDone, setValDone] = useState(false);
+
   const [contactForm, setContactForm] = useState({ name: "", email: "", phone: "", intent: "", message: "" });
   const [contactDone, setContactDone] = useState(false);
   const [activeReview, setActiveReview] = useState(0);
@@ -385,32 +385,7 @@ export default function Index() {
               Get a complimentary, no-obligation market analysis from Emily — personalized with real neighborhood data for the San Antonio market.
             </p>
           </FadeIn>
-          {!valDone ? (
-            <FadeIn delay={0.1}>
-              <div className="flex flex-col md:flex-row gap-2.5">
-                <input className="er-input flex-[2]" placeholder="Your property address" value={valAddr} onChange={e => setValAddr(e.target.value)}
-                  style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.12)", color: "#fff" }} />
-                <input className="er-input flex-1" placeholder="Email address" value={valEmail} onChange={e => setValEmail(e.target.value)}
-                  style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.12)", color: "#fff" }} />
-                <button className="btn-er-primary" onClick={async () => {
-                  if (valAddr && valEmail) {
-                    const saved = await syncLead({ name: "Home Valuation Request", email: valEmail, address: valAddr, form_type: "valuation", intent: "Free Home Valuation" });
-                    setValDone(saved); setValError(!saved);
-                  }
-                }}>Get My Value</button>
-                {valError && <p role="alert">Receipt unconfirmed. <a href="tel:2109120806">Call Emily</a>.</p>}
-              </div>
-              <p className="font-body text-[11px] mt-2.5" style={{ color: "rgba(255,255,255,.3)" }}>100% free · No obligation · Personalized by Emily</p>
-            </FadeIn>
-          ) : (
-            <FadeIn>
-              <div className="p-7" style={{ background: "rgba(196,149,106,.08)", border: "1px solid rgba(196,149,106,.25)" }}>
-                <div className="text-[28px] mb-2">✓</div>
-                <h3 className="font-display text-[22px] text-white mb-1.5">Request Received!</h3>
-                <p className="font-body text-[13.5px]" style={{ color: "rgba(255,255,255,.55)" }}>Emily will prepare your custom home valuation and reach out within 24 hours.</p>
-              </div>
-            </FadeIn>
-          )}
+          <Link className="btn-er-primary" to={"/home-value"+location.search}>Request my home value review</Link>
         </div>
       </section>
 

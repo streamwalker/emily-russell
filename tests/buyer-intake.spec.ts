@@ -25,13 +25,23 @@ test("homepage to private lead inbox, including opt-ins, failures and retry", as
   try {
     await page.route("**/*",route=>{
       const url=new URL(route.request().url());
+      if(url.pathname==="/test-buyer-intake") return route.fetch({url:"http://127.0.0.1:4197/intake",headers:{"content-type":"application/json",origin:"http://127.0.0.1:4173"}}).then(response=>route.fulfill({response}));
       return url.hostname==="127.0.0.1" ? route.continue() : route.abort();
     });
-    for(const offer of ["shortlist","weekly","relocation","readiness"]) {
+    for(const offer of ["shortlist","weekly","relocation","readiness","valuation","calculator"]) {
       await page.goto("/?utm_source=synthetic");
+      if(offer==="valuation") await page.getByRole("link",{name:"Request my home value review"}).click();
+      else if(offer==="calculator") {await page.goto("/rent-vs-buy?utm_source=synthetic");await expect(page.locator("#r-monthly-total")).toBeVisible();await page.locator("#request-comparison").click();}
+      else
       await page.getByRole("button",{name:"Start my home search"}).click();
       const form=page.locator("#buyer-requests");
       await form.getByLabel("What would help?").selectOption(offer);
+      if(offer==="valuation") await form.getByLabel("Property street address and city").fill("100 Example St, Test City");
+      if(offer==="calculator") await form.getByLabel("Also help me").check();
+      await form.getByText("Search preferences (optional)").click();
+      await form.getByLabel("Area",{exact:true}).fill("Synthetic area");
+      await form.getByLabel("Budget range").fill("Synthetic budget");
+      await form.getByLabel("Timeline").selectOption("Later");
       await form.getByLabel("Name",{exact:true}).fill("Synthetic Buyer");
       await form.getByLabel("Email",{exact:true}).fill("buyer@example.invalid");
       if(offer==="weekly") await form.getByLabel("Email me recurring",{exact:false}).check();
@@ -50,6 +60,8 @@ test("homepage to private lead inbox, including opt-ins, failures and retry", as
       await expect(form.getByRole("status")).toContainText("received");
       const stored=JSON.parse(readFileSync(join(dir,lastId),"utf8"));
       expect(stored.metadata).toMatchObject({offer,email_updates:offer==="weekly",sms_updates:offer==="relocation",campaign:{utm_source:"synthetic"}});
+      expect(stored.metadata).toMatchObject({status:"new",area:"Synthetic area",budget:"Synthetic budget",timeline:"Later"});
+      if(offer==="calculator"){expect(stored.metadata.scenario.rent).toBeGreaterThan(0);expect(stored.metadata.matching).toBe(true);}
       expect(stored.phone).toBe(offer==="relocation"?"2025550104":null);
     }
     await page.getByRole("link",{name:"PCS to JBSA",exact:true}).click();

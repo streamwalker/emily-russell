@@ -6,6 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import WeeklyLeadReport from "@/components/WeeklyLeadReport";
 import { ArrowLeft, Download, Search, ArrowUpDown, Mail, Phone } from "lucide-react";
 import { toast } from "sonner";
 
@@ -189,6 +190,7 @@ export default function AdminLeads() {
       </div>
 
       <div className="max-w-[1200px] mx-auto px-6 py-8">
+        {isAdmin && <WeeklyLeadReport/>}
         {/* Toolbar */}
         <div className="flex flex-wrap gap-3 mb-5 items-center">
           <div className="relative flex-1 min-w-[240px] max-w-md">

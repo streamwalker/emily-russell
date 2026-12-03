@@ -13,3 +13,6 @@ project_id = "vkkguobxdilogwhqdtur"
     verify_jwt = true
   [functions.send-transactional-email]
     verify_jwt = true
+
+[functions.buyer-request]
+verify_jwt = false

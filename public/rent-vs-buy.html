@@ -2284,63 +2284,7 @@
 </div>
 
 <!-- ===== Lead Capture Form ===== -->
-<section class="lead-section" id="get-analysis">
-  <div class="lead-card">
-    <h2>Get a personalized rent-vs-buy <span>analysis from Emily</span></h2>
-    <p class="lead-sub">Free, no pressure. I'll review your numbers, factor in current incentives, and send you a tailored breakdown — usually within one business day.</p>
-    <form id="lead-form" class="lead-grid" novalidate>
-      <div class="lead-field">
-        <label for="lf-name">Your Name</label>
-        <input type="text" id="lf-name" name="name" required maxlength="100" autocomplete="name">
-      </div>
-      <div class="lead-field">
-        <label for="lf-email">Email</label>
-        <input type="email" id="lf-email" name="email" required maxlength="255" autocomplete="email">
-      </div>
-      <div class="lead-field">
-        <label for="lf-phone">Phone</label>
-        <input type="tel" id="lf-phone" name="phone" required maxlength="20" autocomplete="tel">
-      </div>
-      <div class="lead-field">
-        <label for="lf-timeframe">Timeframe</label>
-        <select id="lf-timeframe" name="timeframe" required>
-          <option value="">Select…</option>
-          <option value="0-3 months">0–3 months</option>
-          <option value="3-6 months">3–6 months</option>
-          <option value="6-12 months">6–12 months</option>
-          <option value="Just exploring">Just exploring</option>
-        </select>
-      </div>
-      <div class="lead-field full">
-        <label for="lf-message">Message (optional)</label>
-        <textarea id="lf-message" name="message" maxlength="2000" placeholder="Anything specific you'd like Emily to look at?"></textarea>
-      </div>
-      <div class="lead-field full">
-        <label class="lead-checkbox">
-          <input type="checkbox" id="lf-include-results"> Include my calculator results in this message
-        </label>
-      </div>
-      <!-- Honeypot -->
-      <div class="lead-honeypot" aria-hidden="true">
-        <label>Leave this empty <input type="text" name="website" id="lf-website" tabindex="-1" autocomplete="off"></label>
-      </div>
-      <div id="lead-message" class="lead-message" role="status" aria-live="polite"></div>
-      <button type="submit" class="lead-submit" id="lead-submit-btn">Send My Analysis Request →</button>
-    </form>
-    <div class="lead-trust" id="lead-trust">🔒 Your info goes straight to Emily. Never sold, never spammed.</div>
-
-    <!-- Success state (shown after submit) -->
-    <div class="lead-success-state" id="lead-success">
-      <div class="ls-check">✓</div>
-      <h3 id="ls-headline">Thanks — Emily's on it!</h3>
-      <p>Your analysis request is in. Want to skip the wait and grab a 15-minute call right now?</p>
-      <a href="mailto:emily@streamwalkers.com?subject=Book%20a%2015-min%20Rent%20vs.%20Buy%20Call&amp;body=Hi%20Emily%2C%0A%0AI%20just%20used%20your%20Rent%20vs.%20Buy%20calculator%20and%20I%27d%20like%20to%20book%20a%2015-minute%20call%20to%20discuss%20my%20numbers.%0A%0AThanks%21" class="lead-book-btn" id="lead-book-btn">
-        <span class="lb-icon">📅</span> Book a 15-min call with Emily
-      </a>
-      <span class="ls-secondary">Prefer to call now? <a href="tel:+12109120806">(210) 912-0806</a></span>
-    </div>
-  </div>
-</section>
+<section class="lead-section" id="get-analysis"><div class="lead-card"><h2>Keep your comparison</h2><p>Your results are visible above. Request a copy by email or text, or ask Emily to find matching homes.</p><a class="lead-submit" href="/comparison-request" id="request-comparison">Request a copy</a> · <a href="tel:2109120806">Call Emily</a></div></section>
 
 <hr class="divider">
 
@@ -2814,92 +2758,13 @@
     });
   };
 
-  // ===== Lead Form Submission =====
-  (function(){
-    var SUPA_URL = 'https://vkkguobxdilogwhqdtur.supabase.co';
-    var SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZra2d1b2J4ZGlsb2d3aHFkdHVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5ODM2NzksImV4cCI6MjA5MDU1OTY3OX0.aS_GOPvcqqTACd3kMpQlOeByWl4UciVJuenis8OxxX0';
-    var form = document.getElementById('lead-form');
-    if (!form) return;
-    var msg = document.getElementById('lead-message');
-    var btn = document.getElementById('lead-submit-btn');
-    var success = document.getElementById('lead-success');
-    var trust = document.getElementById('lead-trust');
-    var headline = document.getElementById('ls-headline');
-    var bookBtn = document.getElementById('lead-book-btn');
-
-    function showMsg(kind, text){
-      msg.className = 'lead-message ' + kind;
-      msg.textContent = text;
-    }
-
-    if (bookBtn) {
-      bookBtn.addEventListener('click', function(){
-        ANALYTICS.track('cta_click', 'book_15min_call', 'lead_success_state');
-      });
-    }
-
-    form.addEventListener('submit', async function(e){
-      e.preventDefault();
-      if ((document.getElementById('lf-website').value||'').trim() !== '') return;
-
-      var name = document.getElementById('lf-name').value.trim();
-      var email = document.getElementById('lf-email').value.trim();
-      var phone = document.getElementById('lf-phone').value.trim();
-      var timeframe = document.getElementById('lf-timeframe').value;
-      var message = document.getElementById('lf-message').value.trim();
-      var includeResults = document.getElementById('lf-include-results').checked;
-
-      if (name.length < 1 || name.length > 100) return showMsg('error', 'Please enter your name.');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 255) return showMsg('error', 'Please enter a valid email.');
-      var digits = phone.replace(/\D/g,'');
-      if (digits.length < 10) return showMsg('error', 'Please enter a valid phone number.');
-      if (!timeframe) return showMsg('error', 'Please select a timeframe.');
-
-      var fullMessage = message;
-      if (includeResults) {
-        fullMessage = (fullMessage ? fullMessage + '\n\n' : '') + summaryAsText();
-      }
-
-      btn.disabled = true; btn.textContent = 'Sending…';
-      msg.className = 'lead-message';
-      ANALYTICS.track('lead_submit_attempt', 'rent_vs_buy_lead_form', timeframe);
-
-      try {
-        var res = await fetch(SUPA_URL + '/functions/v1/sync-lead', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': SUPA_KEY,
-            'Authorization': 'Bearer ' + SUPA_KEY
-          },
-          body: JSON.stringify({
-            name: name,
-            email: email,
-            phone: phone,
-            intent: 'Rent vs. Buy Calculator — Timeframe: ' + timeframe,
-            message: fullMessage || null,
-            form_type: 'contact'
-          })
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        // Hide form, show success state
-        form.style.display = 'none';
-        if (trust) trust.style.display = 'none';
-        if (headline) headline.textContent = 'Thanks ' + name.split(' ')[0] + ' — Emily\'s on it!';
-        success.classList.add('visible');
-        fireConfetti();
-        ANALYTICS.track('lead_submit_success', 'rent_vs_buy_lead_form', timeframe);
-        // Scroll into view
-        setTimeout(function(){ success.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
-      } catch (err) {
-        console.error('Lead submit error', err);
-        showMsg('error', 'Something went wrong. Please call Emily directly at (210) 912-0806 or try again.');
-        ANALYTICS.track('lead_submit_error', 'rent_vs_buy_lead_form', String(err).slice(0,80));
-        btn.disabled = false; btn.textContent = 'Send My Analysis Request →';
-      }
-    });
-  })();
-
+  document.getElementById('request-comparison').addEventListener('click',function(){
+    this.href='/comparison-request'+location.search;
+    const ids={rent:'r-monthly-total',buy:'b-monthly-total',price:'b-price',rate:'b-rate',down:'b-down',tax:'b-tax',insurance:'b-insurance',hoa:'b-hoa'};
+    const scenario={term:loanTerm};
+    for(const [key,id] of Object.entries(ids)){const el=document.getElementById(id); if(el)scenario[key]=Number((el.value||el.textContent).replace(/[^0-9.]/g,''));}
+    sessionStorage.setItem('buyer-comparison',JSON.stringify(scenario));
+  });
   // ===== Page-view ping =====
   window.addEventListener('load', function(){
     ANALYTICS.track('page_view', 'rent_vs_buy', document.title || '');

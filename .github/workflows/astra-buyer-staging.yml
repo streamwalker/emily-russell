@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
-      VITE_BUYER_INTAKE_URL: http://127.0.0.1:4197/intake
+      VITE_BUYER_INTAKE_URL: /test-buyer-intake
       VITE_SUPABASE_URL: http://127.0.0.1:4198
       VITE_SUPABASE_PUBLISHABLE_KEY: synthetic-local-test
     steps:
